@@ -80,3 +80,27 @@ CSSでは、class名の前に`.`を付ける。
 button {
   background: var(--purple);
 }
+
+
+
+**12/03**
+1. **配列 `[]`**  
+    複数の作品データをまとめて入れる場所。作品を増やすときは、`animeData`にデータを追加する。
+    
+2. **オブジェクト `{}`**  
+    作品1つ分の情報をまとめる。`title`は作品名、`season`は季節、`genres`はジャンル。
+    
+3. **`getElementById()`**  
+    HTMLの`id`を使って、JavaScriptから検索欄やカード一覧を取得する。
+    
+4. **`map()`**  
+    配列の各作品データを、作品カードのHTMLに変換する。
+    
+5. **`filter()`**  
+    検索文字に合う作品だけを取り出す。
+    
+6. **イベント**  
+    `addEventListener("input", ...)`は入力中、`addEventListener("click", ...)`はボタンを押したときに処理を実行する。
+
+
+12/10

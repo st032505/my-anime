@@ -6,7 +6,6 @@
   <title>あなたに合ったアニメを探そう</title>
 
   <style>
-    /* 色をまとめておくと、後から変更しやすい */
     :root {
       --background: #101116;
       --card: #191b22;
@@ -16,7 +15,6 @@
       --pink: #ff86b6;
     }
 
-    /* ページ全体の基本設定 */
     * {
       box-sizing: border-box;
     }
@@ -28,13 +26,11 @@
       font-family: sans-serif;
     }
 
-    /* 内容の横幅をそろえる */
     .container {
       width: min(1100px, 100% - 40px);
       margin-inline: auto;
     }
 
-    /* ヘッダー */
     header {
       display: flex;
       justify-content: space-between;
@@ -63,7 +59,6 @@
       color: var(--text);
     }
 
-    /* ページのタイトル */
     .hero {
       padding: 60px 0 35px;
     }
@@ -88,7 +83,6 @@
       line-height: 1.8;
     }
 
-    /* 検索欄 */
     .search-row {
       display: flex;
       gap: 10px;
@@ -116,7 +110,6 @@
       cursor: pointer;
     }
 
-    /* ジャンルボタン */
     .genres {
       display: flex;
       flex-wrap: wrap;
@@ -134,7 +127,6 @@
       border-color: var(--purple);
     }
 
-    /* 作品カードを画面幅に合わせて並べる */
     .anime-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -155,7 +147,6 @@
       border-color: var(--purple);
     }
 
-    /* ポスター代わりの色付きエリア */
     .poster {
       display: grid;
       min-height: 150px;
@@ -187,7 +178,6 @@
       font-size: 13px;
     }
 
-    /* ページ下部 */
     footer {
       padding: 24px 0;
       border-top: 1px solid #ffffff22;
@@ -195,7 +185,6 @@
       font-size: 13px;
     }
 
-    /* スマートフォン向けの調整 */
     @media (max-width: 600px) {
       .container {
         width: min(100% - 28px, 1100px);
@@ -243,8 +232,12 @@
     </section>
 
     <section class="search-row" aria-label="アニメ検索">
-      <input type="search" placeholder="作品名で検索">
-      <button type="button">検索</button>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="作品名やジャンルで検索"
+      >
+      <button id="searchButton" type="button">検索</button>
     </section>
 
     <section id="genres">
@@ -259,41 +252,82 @@
 
     <section id="anime-list">
       <h2>2026年 秋アニメ</h2>
-
-      <div class="anime-list">
-        <article class="anime-card">
-          <div class="poster">✨</div>
-          <div class="card-info">
-            <h3>サンプルアニメ A</h3>
-            <p>ジャンル：ファンタジー、冒険</p>
-            <p>2026年 秋</p>
-          </div>
-        </article>
-
-        <article class="anime-card">
-          <div class="poster">🌿</div>
-          <div class="card-info">
-            <h3>サンプルアニメ B</h3>
-            <p>ジャンル：日常、コメディ</p>
-            <p>2026年 秋</p>
-          </div>
-        </article>
-
-        <article class="anime-card">
-          <div class="poster">🔥</div>
-          <div class="card-info">
-            <h3>サンプルアニメ C</h3>
-            <p>ジャンル：アクション</p>
-            <p>2026年 秋</p>
-          </div>
-        </article>
-      </div>
+      <div class="anime-list" id="animeCards"></div>
     </section>
   </main>
 
   <footer>
     <div class="container">ANIME FIND</div>
   </footer>
+
+  <script>
+    // 作品データ。作品を増やすときは、この配列に追加する
+    const animeData = [
+      {
+        title: "サンプルアニメ A",
+        season: "2026年 秋",
+        genres: ["ファンタジー", "冒険"],
+        picture: "✨"
+      },
+      {
+        title: "サンプルアニメ B",
+        season: "2026年 秋",
+        genres: ["日常", "コメディ"],
+        picture: "🌿"
+      },
+      {
+        title: "サンプルアニメ C",
+        season: "2026年 秋",
+        genres: ["アクション"],
+        picture: "🔥"
+      }
+    ];
+
+    // HTMLから検索欄、検索ボタン、カード一覧を取得する
+    const animeCards = document.getElementById("animeCards");
+    const searchInput = document.getElementById("searchInput");
+    const searchButton = document.getElementById("searchButton");
+
+    // 作品データからカードを作って表示する
+    function displayAnime(animeList) {
+      if (animeList.length === 0) {
+        animeCards.innerHTML = "<p>作品が見つかりませんでした。</p>";
+        return;
+      }
+
+      animeCards.innerHTML = animeList.map(anime => `
+        <article class="anime-card">
+          <div class="poster">${anime.picture}</div>
+          <div class="card-info">
+            <h3>${anime.title}</h3>
+            <p>ジャンル：${anime.genres.join("、")}</p>
+            <p>${anime.season}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // 入力された文字に合う作品を探す
+    function searchAnime() {
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      const filteredAnime = animeData.filter(anime => {
+        const searchableText =
+          anime.title + " " + anime.genres.join(" ");
+
+        return searchableText.toLowerCase().includes(keyword);
+      });
+
+      displayAnime(filteredAnime);
+    }
+
+    // 最初に全作品を表示する
+    displayAnime(animeData);
+
+    // 入力中、または検索ボタンを押したときに検索する
+    searchInput.addEventListener("input", searchAnime);
+    searchButton.addEventListener("click", searchAnime);
+  </script>
 
 </body>
 </html>
